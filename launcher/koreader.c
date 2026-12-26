@@ -27,7 +27,7 @@
  * file in its place; it runs `<name>.bin` through the loader with the same arguments.
  *
  * EROS_KOREADER_LOADER=none runs the programs directly (a build for this computer,
- * apps/koreader/sim.sh). MIT licence, like the NetSurf app's eros.c. */
+ * sim.sh). MIT licence, like the NetSurf app's eros.c. */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>

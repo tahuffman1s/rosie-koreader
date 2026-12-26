@@ -23,7 +23,7 @@ the device: its partial page refresh is GC16 on changed pixels, GL16 leaves ghos
 The first update after start is a flashing GC16 of the whole screen, whatever was asked
 for: the panel shows Rosie's picture, not ours.
 
-Off the device (apps/koreader/sim.sh) EROS_FB_DEV names an ordinary file of 1200x825
+Off the device (sim.sh) EROS_FB_DEV names an ordinary file of 1200x825
 bytes. It is mapped the same way; the update call fails on it, which is noted once, and
 each update is written as a line to the file named by EROS_FB_LOG.
 --]]

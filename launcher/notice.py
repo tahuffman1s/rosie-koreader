@@ -2,7 +2,7 @@
 """Makes launcher/notice.h: the words the launcher puts on the panel while it unpacks
 KOReader at its first start, as a picture (the launcher has no font).
 
-  python3 apps/koreader/launcher/notice.py FONT.ttf
+  python3 launcher/notice.py FONT.ttf
 
 FONT.ttf: Noto Sans Regular, e.g. target/koreader/host-tree/fonts/noto/NotoSans-Regular.ttf
 after `build.sh host` (SIL Open Font License). Needs Pillow. The result is committed;

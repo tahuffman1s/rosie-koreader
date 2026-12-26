@@ -2,11 +2,11 @@
 # Runs the KOReader app on this computer against a pretend eros: a file for the panel, a
 # FIFO for the touch screen and keys, folders for the light and the battery.
 #
-#   apps/koreader/sim.sh [-a] [-K] [-s SCRIPT] [-o OUT.png] [-t SECONDS] [-k DIR] [BOOK]
+#   sim.sh [-a] [-K] [-s SCRIPT] [-o OUT.png] [-t SECONDS] [-k DIR] [BOOK]
 #
-#   (default)   upstream's x86_64 build with the overlay (apps/koreader/build.sh host),
+#   (default)   upstream's x86_64 build with the overlay (build.sh host),
 #               started by the launcher as Rosie starts it
-#   -a          the ARM package itself (apps/koreader/build.sh) under qemu-arm
+#   -a          the ARM package itself (build.sh) under qemu-arm
 #               ($QEMU_ARM, default qemu-arm-static or qemu-arm), with its own glibc
 #   -K          pretend Rosie's on-screen keyboard is there: KOReader's requests for it
 #               (ROSIE_KEYBOARD) are collected in OUT.png.kbd, and KOReader leaves the
@@ -26,7 +26,7 @@
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+ROOT=$(cd "$HERE" && pwd)
 W=${KOREADER_WORK:-$ROOT/target/koreader}
 TREE=$W/tree
 
@@ -100,7 +100,7 @@ if [ "$arm" = 1 ]; then
         exit 1
     }
     [ -d "$TREE/koreader" ] || {
-        echo "run apps/koreader/build.sh first" >&2
+        echo "run build.sh first" >&2
         exit 1
     }
     # The launcher's part, by hand: qemu-arm runs one program, it cannot start the
@@ -112,7 +112,7 @@ if [ "$arm" = 1 ]; then
         ./luajit reader.lua ${book:+"$book"}
 else
     [ -d "$W/host-tree" ] || {
-        echo "run apps/koreader/build.sh host first" >&2
+        echo "run build.sh host first" >&2
         exit 1
     }
     # As installed: the launcher and the payload, which the launcher unpacks first.

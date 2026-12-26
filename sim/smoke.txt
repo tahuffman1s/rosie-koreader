@@ -1,4 +1,4 @@
-# What apps/koreader/smoke.sh plays: open the book, turn a page, type into a text
+# What smoke.sh plays: open the book, turn a page, type into a text
 # field with Rosie's keyboard (pretended), open the menu, leave with
 # Home. The waits are long because the ARM build under qemu-arm is slow to start.
 wait 40000

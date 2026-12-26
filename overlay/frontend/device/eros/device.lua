@@ -1,7 +1,6 @@
 --[[
 KOReader's device layer for eros: the PocketBook InkPad Lite (PB970) running the eros
-kernel and root filesystem, where KOReader is an app started by Rosie (rosie-apps,
-apps/koreader). Everything goes through plain Linux interfaces.
+kernel and root filesystem, where KOReader is an app started by Rosie (tahuffman1s/rosie-koreader). Everything goes through plain Linux interfaces.
 
   screen      /dev/fb0 of the eros e-ink driver          device/eros/framebuffer.lua
   input       /dev/input/event*, Rosie's input node      device/eros/input.lua
@@ -21,7 +20,7 @@ What an app owes Rosie (docs/apps.md in the rosie repository), and where it is d
                                       edge). KOReader has no switch for them here and
                                       takes the network as it finds it.
 
-Environment (all optional; the paths are for the simulator, apps/koreader/sim.sh):
+Environment (all optional; the paths are for the simulator, sim.sh):
   EROS_FB_DEV          framebuffer device (default /dev/fb0)
   EROS_INPUT_DIR       where the event devices are (default /dev/input)
   EROS_TOUCH           corrections to touch positions, comma separated:
@@ -32,7 +31,7 @@ Environment (all optional; the paths are for the simulator, apps/koreader/sim.sh
   ROSIE_BOOKS          the books root, KOReader's home folder (default /mnt/ext1)
   ROSIE_KEYBOARD       Rosie's keyboard requests (a FIFO); without it there is no
                        on-screen keyboard
-  EROS_TEST_INPUT      for apps/koreader/smoke.sh: when set, key 1 of Rosie's keyboard
+  EROS_TEST_INPUT      for smoke.sh: when set, key 1 of Rosie's keyboard
                        (`soft 1`, a key Rosie has not) opens a text field; with
                        EROS_TEST_ROTATION=n the screen is turned to n first
 --]]

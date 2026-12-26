@@ -1,14 +1,14 @@
 #!/bin/sh
 # Follows upstream: points this app at KOReader's latest release.
 #
-#   apps/koreader/track.sh           look; if upstream has a newer release than
+#   track.sh           look; if upstream has a newer release than
 #                                    upstream.env names, rewrite upstream.env and the
 #                                    version in app.toml for it
-#   apps/koreader/track.sh v2026.08  the same for a release you name
+#   track.sh v2026.08  the same for a release you name
 #
 # Prints `changed=true` or `changed=false` and `tag=<the release>` (also to
 # $GITHUB_OUTPUT when that is set). It changes two files and nothing else: building and
-# trying the result is apps/koreader/build.sh and sim.sh, and the "koreader" workflow
+# trying the result is build.sh and sim.sh, and the "koreader" workflow
 # does both before it commits anything.
 #
 # "Latest" is GitHub's latest release of koreader/koreader: its stable releases, not the

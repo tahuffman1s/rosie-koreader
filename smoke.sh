@@ -3,8 +3,8 @@
 # (sim.sh), has it open a book, turn a page, type with Rosie's keyboard, open its menu and leave on the Home key, and
 # fails unless all of that happened.
 #
-#   apps/koreader/smoke.sh        upstream's x86_64 build with the overlay (build.sh host)
-#   apps/koreader/smoke.sh -a     the ARM package's own files under qemu-arm (build.sh)
+#   smoke.sh        upstream's x86_64 build with the overlay (build.sh host)
+#   smoke.sh -a     the ARM package's own files under qemu-arm (build.sh)
 #   SMOKE_OUT=dir                 where the picture and the logs go (default target/koreader)
 #
 # This is what stands between a new upstream release and the store: the "koreader"
@@ -13,7 +13,7 @@
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+ROOT=$(cd "$HERE" && pwd)
 OUT=${SMOKE_OUT:-$ROOT/target/koreader}
 mkdir -p "$OUT"
 name=smoke-host

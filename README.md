@@ -156,12 +156,12 @@ framebuffer base class (`ffi/framebuffer.lua`) and blitbuffer's `getPhysicalRect
 ## Trying it off the device
 
 ```
-apps/koreader/build.sh host          # upstream's x86_64 build with the overlay
-apps/koreader/sim.sh -o /tmp/out.png -        # opens a small EPUB; the panel as a picture
-apps/koreader/sim.sh -K -s script.txt -       # with Rosie's keyboard pretended; see sim/tools.py
-apps/koreader/build.sh               # the package (needs the armv7 musl toolchain)
-apps/koreader/sim.sh -a -            # the ARM files under qemu-arm (QEMU_ARM, or qemu-arm-static)
-apps/koreader/smoke.sh [-a]          # what the workflows run
+build.sh host          # upstream's x86_64 build with the overlay
+sim.sh -o /tmp/out.png -        # opens a small EPUB; the panel as a picture
+sim.sh -K -s script.txt -       # with Rosie's keyboard pretended; see sim/tools.py
+build.sh               # the package (needs the armv7 musl toolchain)
+sim.sh -a -            # the ARM files under qemu-arm (QEMU_ARM, or qemu-arm-static)
+smoke.sh [-a]          # what the workflows run
 ```
 
 `sim.sh` gives KOReader a file for the panel, a FIFO for the touch screen and keys, and
@@ -184,3 +184,10 @@ The notice shown at first start is set in Noto Sans (SIL Open Font License).
 - A USB keyboard types into KOReader only as the keys Rosie translates (page keys, Enter,
   Back, Home, Menu), not as text.
 - Nightly builds of upstream: only its releases are followed.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

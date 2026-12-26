@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Helpers of apps/koreader/sim.sh.
+"""Helpers of sim.sh.
 
   tools.py png FB OUT.png            the pretend panel (1200x825 bytes of grey, as /dev/fb0
                                      of eros) as a picture, turned upright (825x1200)

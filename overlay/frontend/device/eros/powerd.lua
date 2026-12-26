@@ -26,7 +26,7 @@ The same arithmetic as Rosie's own (crates/rosie-platform/src/eros/light.rs), so
 set here reads the same in Rosie's quick settings and the other way round.
 
 The directories can be moved with EROS_BACKLIGHT_DIR and EROS_POWER_SUPPLY_DIR, which
-is how apps/koreader/sim.sh points this file at a fake sysfs.
+is how sim.sh points this file at a fake sysfs.
 --]]
 
 local BasePowerD = require("device/generic/powerd")

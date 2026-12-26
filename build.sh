@@ -2,15 +2,15 @@
 # Builds the KOReader app out of upstream's own release: nothing of KOReader is compiled
 # here. See README.md beside this file.
 #
-#   apps/koreader/build.sh           the package's contents; leaves
+#   build.sh           the package's contents; leaves
 #                                      target/<rust target>/release/koreader          the launcher
 #                                      target/<rust target>/release/koreader.files/   payload.tar.gz
 #                                    which `xtask package` puts into the package with app.toml,
 #                                    and target/koreader/tree: koreader/ and glibc/, what the
 #                                    payload holds and the launcher unpacks on the device
-#   apps/koreader/build.sh host      upstream's build for this computer (x86_64) with the same
-#                                    overlay, for apps/koreader/sim.sh: target/koreader/host-tree
-#   apps/koreader/build.sh check     what `build.sh` checks at its end, on what is already built
+#   build.sh host      upstream's build for this computer (x86_64) with the same
+#                                    overlay, for sim.sh: target/koreader/host-tree
+#   build.sh check     what `build.sh` checks at its end, on what is already built
 #
 # What goes in: upstream's Kobo build of the release named in upstream.env (hard-float
 # ARMv7, as eros is), Debian's glibc for armhf (eros has musl and no glibc), the files in
@@ -23,7 +23,7 @@
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+ROOT=$(cd "$HERE" && pwd)
 W=${KOREADER_WORK:-$ROOT/target/koreader}
 DL=$W/dl
 RUST_TARGET=${RUST_TARGET:-armv7-unknown-linux-musleabihf}

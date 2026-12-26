@@ -1,5 +1,5 @@
 --[[
-eros: start-up hook of the KOReader app (rosie-apps, apps/koreader).
+eros: start-up hook of the KOReader app (tahuffman1s/rosie-koreader).
 
 LuaJIT runs this file before reader.lua: the launcher sets LUA_INIT=@eros/init.lua.
 KOReader finds out what it runs on in frontend/device.lua, which knows nothing of eros.
